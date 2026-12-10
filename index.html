@@ -42,7 +42,9 @@ input,select,textarea{font-family:inherit}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -50px,rgba(245,210,122,.18),transparent);pointer-events:none}
 .badge{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:6px 18px;font-weight:700;font-size:.88rem;margin-bottom:18px}
 .hero h1{font-size:2.7rem;font-weight:900;line-height:1.25}
-.hero h1 span{color:var(--gold)}
+.hero h1 .nm-part:last-child{color:var(--gold)}
+.nm-part{display:inline-block}
+.nm-part + .nm-part{margin-inline-start:.22em}
 .hero p.sub{color:var(--muted);font-size:1.12rem;max-width:640px;margin:14px auto 26px;font-weight:600}
 .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .stats{min-height:150px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:44px 0 10px}
@@ -164,9 +166,9 @@ tr:last-child td{border-bottom:none}
 <!-- ============ LANDING ============ -->
 <div class="view active" id="view-landing" role="main">
   <div class="topbar"><div class="container">
-    <div class="logo"><div class="mark">ن</div><span>مس نور</span></div>    <div class="navlinks">
+    <div class="logo"><div class="mark">ن</div><span><span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></span></div>    <div class="navlinks">
       <a href="#features">المميزات</a>
-      <a href="#about">عن مس نور</a>
+      <a href="#about">عن <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></a>
       <a href="#groups">المجموعات</a>
       <a href="#contact">تواصل</a>
       <button class="btn sm" onclick="showView('view-student-login')">دخول الطالب</button>
@@ -175,13 +177,13 @@ tr:last-child td{border-bottom:none}
   </div></div>
 
   <div class="hero container"><svg class="lantern" style="left:5%" viewBox="0 0 60 120"><line x1="30" y1="0" x2="30" y2="26" stroke="#d9a441" stroke-width="2"/><rect x="22" y="24" width="16" height="6" fill="#d9a441"/><ellipse cx="30" cy="62" rx="26" ry="32" fill="#c8202c" stroke="#d9a441" stroke-width="2"/><path d="M30 30v64M14 36q-6 26 0 52M46 36q6 26 0 52" stroke="#f5d27a" stroke-opacity=".6" fill="none"/><rect x="22" y="92" width="16" height="6" fill="#d9a441"/><path d="M30 98v20M24 98v16M36 98v16" stroke="#f5d27a" stroke-width="2"/></svg><svg class="lantern" style="right:5%" viewBox="0 0 60 120"><line x1="30" y1="0" x2="30" y2="26" stroke="#d9a441" stroke-width="2"/><rect x="22" y="24" width="16" height="6" fill="#d9a441"/><ellipse cx="30" cy="62" rx="26" ry="32" fill="#c8202c" stroke="#d9a441" stroke-width="2"/><path d="M30 30v64M14 36q-6 26 0 52M46 36q6 26 0 52" stroke="#f5d27a" stroke-opacity=".6" fill="none"/><rect x="22" y="92" width="16" height="6" fill="#d9a441"/><path d="M30 98v20M24 98v16M36 98v16" stroke="#f5d27a" stroke-width="2"/></svg>
-    <div class="badge">🏮 منصة مس نور لتعليم اللغة الصينية</div>
-    <h1>مس <span>نور</span><br>مدرسة اللغة الصينية</h1>
+    <div class="badge">🏮 منصة <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> لتعليم اللغة الصينية</div>
+    <h1><span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span><br>مدرسة اللغة الصينية</h1>
     <p class="sub">منظومة متكاملة لإدارة الحصص والمجموعات: حضور بالباركود، امتحانات ونتائج، متابعة الرسوم، وتقارير شاملة للطلاب وأولياء الأمور.</p>
     <div class="cta">
       <button class="btn" onclick="showView('view-student-login')">🎓 بوابة الطالب</button>
       <button class="btn ghost" onclick="showView('view-admin-login')">👨‍🏫 بوابة المدرس</button>
-      <a class="btn wa" id="heroWa" target="_blank" rel="noopener">💬 واتساب مس نور</a>
+      <a class="btn wa" id="heroWa" target="_blank" rel="noopener">💬 واتساب <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></a>
     </div>
     <div class="stats" id="statsLive" style="display:none">
       <div class="stat"><b id="stStudents">0</b><span>طالب مسجل</span></div>
@@ -199,7 +201,7 @@ tr:last-child td{border-bottom:none}
 
   <div class="section container" id="features">
     <h2>مميزات المنصة</h2>
-    <p class="lead">كل اللي يحتاجه مس نور والطالب في مكان واحد</p>
+    <p class="lead">كل اللي يحتاجه <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> والطالب في مكان واحد</p>
     <div class="grid">
       <div class="fcard"><div class="ic">🧑‍🎓</div><h3>تسجيل الطلاب وبياناتهم</h3><p>ملف كامل لكل طالب: الاسم، رقم الموبايل، رقم ولي الأمر، الصف، والمجموعة.</p></div>
       <div class="fcard"><div class="ic">📷</div><h3>حضور بالباركود</h3><p>لكل طالب بطاقة باركود خاصة، والحضور بيتسجل في ثواني بالمسح أو بكتابة الكود.</p></div>
@@ -214,11 +216,11 @@ tr:last-child td{border-bottom:none}
   </div>
 
   <div class="section container" id="about">
-    <h2>عن مس نور</h2>
+    <h2>عن <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></h2>
     <p class="lead">مدرسة اللغة الصينية</p>
     <div class="card" style="padding:26px 24px">
       <p style="font-size:1.02rem;line-height:1.95;color:var(--text)">
-        مس نور مدرسة اللغة الصينية، وبتعمل دلوقتي الماجستير في الصين. طريقة شرحها بتخلّي الطالب يحب اللغة، مش بس يحفظها.
+        <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> مدرسة اللغة الصينية، وبتعمل دلوقتي الماجستير في الصين. طريقة شرحها بتخلّي الطالب يحب اللغة، مش بس يحفظها.
         المنصة دي بتجمع شغلها كله في مكان واحد: الطلاب والمجموعات، الحضور، الامتحانات والنتائج، الرسوم، ومواد الشرح والفيديوهات.
       </p>
       <div class="grid" style="margin-top:22px">
@@ -232,17 +234,17 @@ tr:last-child td{border-bottom:none}
   <div class="section container" id="groups">
     <h2>المجموعات والمواعيد</h2>
     <p class="lead">اختار المجموعة المناسبة ليك واحجز مكانك</p>
-    <p class="muted small" style="margin-top:-8px;margin-bottom:14px">المواعيد والأسعار دي للعرض، وبتتظبط من لوحة مس نور في أي وقت.</p>
+    <p class="muted small" style="margin-top:-8px;margin-bottom:14px">المواعيد والأسعار دي للعرض، وبتتظبط من لوحة <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> في أي وقت.</p>
     <div class="card"><table id="landingGroups"><thead><tr><th>المجموعة</th><th>المادة</th><th>الصف</th><th>الأيام</th><th>الموعد</th><th>سعر الشهر</th></tr></thead><tbody></tbody></table></div>
   </div>
 
   <div class="section container" id="contact" style="text-align:center">
-    <h2>تواصل مع مس نور</h2>
+    <h2>تواصل مع <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></h2>
     <p class="lead">للحجز والاستفسار كلمنا على الرقم أو على واتساب</p>
     <div style="font-size:1.5rem;font-weight:900;color:var(--gold);margin-bottom:16px" id="footerPhone">01119436671</div>
     <a class="btn wa" id="footerWa" target="_blank" rel="noopener">💬 تواصل واتساب</a>
   </div>
-  <footer>منصة مس نور © 2026 | اللغة الصينية<br><span class="muted small">هدية من عمر ❤️</span></footer>
+  <footer>منصة <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> © 2026 | اللغة الصينية<br><span class="muted small">هدية من عمر ❤️</span></footer>
 </div>
 
 <!-- ============ STUDENT LOGIN ============ -->
@@ -251,11 +253,11 @@ tr:last-child td{border-bottom:none}
     <div class="mark">🎓</div>
     <h2 style="font-weight:900;margin-bottom:4px">بوابة الطالب</h2>
     <p class="muted small" style="margin-bottom:18px">سجل دخولك عشان تشوف حضورك ودرجاتك وجدولك</p>
-    <div class="field" style="text-align:right"><label>كود الطالب</label><input id="stuCode" inputmode="numeric" placeholder="الكود اللي مس نور دهولك"></div>
+    <div class="field" style="text-align:right"><label>كود الطالب</label><input id="stuCode" inputmode="numeric" placeholder="الكود اللي <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> دهولك"></div>
     <select id="stuSelect" style="display:none"></select>
     <div class="field" style="text-align:right"><label>الرقم السري</label><input id="stuPass" type="password" inputmode="numeric" placeholder="كلمة السر الخاصة بيك"></div>
     <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="studentLogin()">دخول</button>
-    <p class="muted small" style="margin-top:12px">الكود والرقم السري بييجوا من مس نور</p>
+    <p class="muted small" style="margin-top:12px">الكود والرقم السري بييجوا من <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></p>
     <button class="btn dark sm" style="margin-top:14px" onclick="showView('view-landing')">→ رجوع للرئيسية</button>
   </div></div>
 </div>
