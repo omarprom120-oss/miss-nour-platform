@@ -152,6 +152,7 @@ tr:last-child td{border-bottom:none}
     <div class="logo"><div class="mark">ن</div><span>مس نور</span></div>
     <div class="navlinks">
       <a href="#features">المميزات</a>
+      <a href="#about">عن مس نور</a>
       <a href="#groups">المجموعات</a>
       <a href="#contact">تواصل</a>
       <button class="btn sm" onclick="showView('view-student-login')">دخول الطالب</button>
@@ -168,11 +169,17 @@ tr:last-child td{border-bottom:none}
       <button class="btn ghost" onclick="showView('view-admin-login')">👨‍🏫 بوابة المدرس</button>
       <a class="btn wa" id="heroWa" target="_blank" rel="noopener">💬 واتساب مس نور</a>
     </div>
-    <div class="stats">
+    <div class="stats" id="statsLive" style="display:none">
       <div class="stat"><b id="stStudents">0</b><span>طالب مسجل</span></div>
       <div class="stat"><b id="stGroups">0</b><span>مجموعة</span></div>
       <div class="stat"><b id="stSessions">0</b><span>حصة</span></div>
       <div class="stat"><b>3</b><span>مستويات: مبتدئ ومتوسط ومتقدم</span></div>
+    </div>
+    <div class="stats" id="statsStatic">
+      <div class="stat"><b>3</b><span>مستويات: مبتدئ ومتوسط ومتقدم</span></div>
+      <div class="stat"><b>🎬</b><span>فيديوهات شرح لكل مجموعة</span></div>
+      <div class="stat"><b>📷</b><span>حضور بالباركود</span></div>
+      <div class="stat"><b>📊</b><span>تقارير لأولياء الأمور</span></div>
     </div>
   </div>
 
@@ -192,9 +199,26 @@ tr:last-child td{border-bottom:none}
     </div>
   </div>
 
+  <div class="section container" id="about">
+    <h2>عن مس نور</h2>
+    <p class="lead">مدرسة اللغة الصينية</p>
+    <div class="card" style="padding:26px 24px">
+      <p style="font-size:1.02rem;line-height:1.95;color:var(--text)">
+        مس نور مدرسة اللغة الصينية، وبتعمل دلوقتي الماجستير في الصين. طريقة شرحها بتخلّي الطالب يحب اللغة، مش بس يحفظها.
+        المنصة دي بتجمع شغلها كله في مكان واحد: الطلاب والمجموعات، الحضور، الامتحانات والنتائج، الرسوم، ومواد الشرح والفيديوهات.
+      </p>
+      <div class="grid" style="margin-top:22px">
+        <div class="fcard"><div class="ic">🀄</div><h3>شرح من الصفر</h3><p>من أول نغمة ونطق للحروف، لحد الجمل والمحادثة، بترتيب واضح لكل مستوى.</p></div>
+        <div class="fcard"><div class="ic">👤</div><h3>متابعة فردية</h3><p>كل طالب ليه ملف وحضور ودرجات، وولي الأمر بيوصله تقرير بحالته أول بأول.</p></div>
+        <div class="fcard"><div class="ic">🎥</div><h3>فيديوهات ومراجعات</h3><p>شرح كل حصة والمراجعات بتوصل للطالب في بوابته على طول، مش محتاج يستنى.</p></div>
+      </div>
+    </div>
+  </div>
+
   <div class="section container" id="groups">
     <h2>المجموعات والمواعيد</h2>
     <p class="lead">اختار المجموعة المناسبة ليك واحجز مكانك</p>
+    <p class="muted small" style="margin-top:-8px;margin-bottom:14px">المواعيد والأسعار دي للعرض، وبتتظبط من لوحة مس نور في أي وقت.</p>
     <div class="card"><table id="landingGroups"><thead><tr><th>المجموعة</th><th>المادة</th><th>الصف</th><th>الأيام</th><th>الموعد</th><th>سعر الشهر</th></tr></thead><tbody></tbody></table></div>
   </div>
 
@@ -204,7 +228,7 @@ tr:last-child td{border-bottom:none}
     <div style="font-size:1.5rem;font-weight:900;color:var(--gold);margin-bottom:16px" id="footerPhone">01119436671</div>
     <a class="btn wa" id="footerWa" target="_blank" rel="noopener">💬 تواصل واتساب</a>
   </div>
-  <footer>منصة مس نور © 2026 | اللغة الصينية</footer>
+  <footer>منصة مس نور © 2026 | اللغة الصينية<br><span class="muted small">هدية من عمر ❤️</span></footer>
 </div>
 
 <!-- ============ STUDENT LOGIN ============ -->
@@ -430,6 +454,9 @@ function renderLanding(){
   $('stGroups').textContent=DB.groups.length;
   $('stSessions').textContent=DB.sessions.length;
   $('footerPhone').textContent=DB.settings.phone;
+  const live=DB.students.length>0||DB.groups.length>0;
+  const sl=$('statsLive'),ss=$('statsStatic');
+  if(sl&&ss){sl.style.display=live?'':'none';ss.style.display=live?'none':'';}
   const msg='السلام عليكم يا مس نور، عايز أستفسر عن الحجز في المجموعات';
   $('heroWa').href=waLink(DB.settings.phone,msg);$('footerWa').href=waLink(DB.settings.phone,msg);
   $('landingGroups').querySelector('tbody').innerHTML=DB.groups.map(g=>`<tr><td><b>${esc(g.name)}</b></td><td>${esc(g.subject)}</td><td>${esc(g.grade)}</td><td>${esc(g.days.join(' + '))}</td><td>${esc(g.time)}</td><td>${money(g.price)}</td></tr>`).join('');
