@@ -120,12 +120,27 @@ tr:last-child td{border-bottom:none}
 .attbtn.p{background:rgba(46,204,113,.2);border-color:var(--ok);color:var(--ok)}
 .attbtn.a{background:rgba(255,92,108,.2);border-color:var(--bad);color:var(--bad)}
 @media(max-width:860px){
-  .sidebar{display:none}
-  .mobnav{display:flex}
+  .sidebar{display:none}  .mobnav{display:flex}
   .main{padding:16px 14px 90px}
-  .hero h1{font-size:1.9rem}
+  .hero h1{font-size:1.85rem;word-spacing:.24em}
+  .section h2{word-spacing:.18em}
+  .logo{font-size:1rem;gap:8px;white-space:nowrap;word-spacing:.18em}
+  .logo .mark{width:34px;height:34px;border-radius:10px;font-size:1.05rem}
+  .topbar .container{gap:8px}
+  .btn.sm{padding:6px 11px;font-size:.8rem}
+  .navlinks{gap:8px}
   .navlinks a:not(.btn){display:none}
-  table{font-size:.8rem}
+  table{font-size:.74rem;table-layout:fixed;width:100%}
+  th,td{padding:8px 5px;word-break:break-word}
+  .card{padding:12px}
+}
+@media(max-width:520px){
+  #landingGroups thead{display:none}
+  #landingGroups,#landingGroups tbody,#landingGroups tr,#landingGroups td{display:block;width:100%}
+  #landingGroups tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(255,246,230,.03)}
+  #landingGroups td{border:none;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right;font-size:.86rem;line-height:1.5}
+  #landingGroups td:before{content:attr(data-l);color:var(--muted);font-weight:600;flex:0 0 auto}
+  #landingGroups td:last-child{color:var(--gold);font-weight:800}
 }
 @media print{
   body{background:#fff;color:#000}
@@ -149,8 +164,7 @@ tr:last-child td{border-bottom:none}
 <!-- ============ LANDING ============ -->
 <div class="view active" id="view-landing" role="main">
   <div class="topbar"><div class="container">
-    <div class="logo"><div class="mark">ن</div><span>مس نور</span></div>
-    <div class="navlinks">
+    <div class="logo"><div class="mark">ن</div><span>مس نور</span></div>    <div class="navlinks">
       <a href="#features">المميزات</a>
       <a href="#about">عن مس نور</a>
       <a href="#groups">المجموعات</a>
@@ -459,7 +473,7 @@ function renderLanding(){
   if(sl&&ss){sl.style.display=live?'':'none';ss.style.display=live?'none':'';}
   const msg='السلام عليكم يا مس نور، عايز أستفسر عن الحجز في المجموعات';
   $('heroWa').href=waLink(DB.settings.phone,msg);$('footerWa').href=waLink(DB.settings.phone,msg);
-  $('landingGroups').querySelector('tbody').innerHTML=DB.groups.map(g=>`<tr><td><b>${esc(g.name)}</b></td><td>${esc(g.subject)}</td><td>${esc(g.grade)}</td><td>${esc(g.days.join(' + '))}</td><td>${esc(g.time)}</td><td>${money(g.price)}</td></tr>`).join('');
+  $('landingGroups').querySelector('tbody').innerHTML=DB.groups.map(g=>`<tr><td data-l="المجموعة"><b>${esc(g.name)}</b></td><td data-l="المادة">${esc(g.subject)}</td><td data-l="الصف">${esc(g.grade)}</td><td data-l="الأيام">${esc(g.days.join(' + '))}</td><td data-l="الموعد">${esc(g.time)}</td><td data-l="سعر الشهر">${money(g.price)}</td></tr>`).join('');
 }
 /* ================= STUDENT PORTAL ================= */
 function stuTab(tab){
