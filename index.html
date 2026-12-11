@@ -23,7 +23,7 @@ input,select,textarea{font-family:inherit}
 .view.active{display:block}
 .container{max-width:1100px;margin:0 auto;padding:0 18px}
 /* ===== header / landing ===== */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(42,5,9,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(42,5,9,.985);border-bottom:1px solid var(--line)}
 .topbar .container{display:flex;align-items:center;justify-content:space-between;height:62px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
 .logo .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;color:#4a0b12;font-size:1.2rem;font-weight:900}
@@ -51,7 +51,7 @@ input,select,textarea{font-family:inherit}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
 .stat{min-height:112px}.stat span{display:block;min-height:2.8em}.stat b{display:block;line-height:2.2rem;height:2.2rem;font-size:1.7rem;color:var(--gold);font-weight:900}
 .stat span{color:var(--muted);font-size:.9rem;font-weight:600}
-.section{padding:46px 0}
+.section{padding:46px 0;content-visibility:auto;contain-intrinsic-size:1px 900px}
 .section h2{text-align:center;font-size:1.8rem;font-weight:900;margin-bottom:6px}
 .section .lead{text-align:center;color:var(--muted);margin-bottom:30px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
