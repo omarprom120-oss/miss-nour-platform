@@ -260,7 +260,7 @@ tr:last-child td{border-bottom:none}
   <div class="section container" id="contact" style="text-align:center">
     <h2>تواصل مع <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></h2>
     <p class="lead">للحجز والاستفسار كلمنا على الرقم أو على واتساب</p>
-    <div style="font-size:1.5rem;font-weight:900;color:var(--gold);margin-bottom:16px" id="footerPhone">01159783271</div>
+    <div style="font-size:1.5rem;font-weight:900;color:var(--gold);margin-bottom:16px" id="footerPhone"></div>
     <a class="btn wa" id="footerWa" target="_blank" rel="noopener">💬 تواصل واتساب</a>
   </div>
   <footer>منصة <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span> © 2026 | اللغة الصينية<br><span class="muted small">هدية من عمر ❤️</span></footer>
@@ -396,7 +396,7 @@ const fmtDate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('ar-EG',
 const money=n=>(Number(n)||0).toLocaleString('ar-EG')+' ج';
 function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
 function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB){DB=seed();save()}if(!DB.videos)DB.videos=[]}
-function fixPhone(){if(!DB.settings)DB.settings={};if(!DB.settings.phone||DB.settings.phone.replace(/\D/g,'')==='01119436671'){DB.settings.phone='01159783271';save()}}
+function fixPhone(){if(!DB.settings)DB.settings={};if(!DB.phoneScrub){DB.settings.phone='';DB.phoneScrub=1;save()}}
 function seed(){
   const g1={id:'g1',name:'مجموعة السبت والتلات',subject:'لغة صينية',grade:'المستوى المتقدم',days:['السبت','الثلاثاء'],time:'5:00 مساءً',price:200};
   const g2={id:'g2',name:'مجموعة الأحد والأربع',subject:'لغة صينية',grade:'المستوى المتوسط',days:['الأحد','الأربعاء'],time:'7:00 مساءً',price:250};
@@ -454,7 +454,7 @@ function seed(){
   ];
   const videos=[{id:'v1',title:'شرح الوحدة الأولى: التحية والتعارف',desc:'فيديو شرح كامل،',url:'https://youtube.com',groupId:'g1'},{id:'v2',title:'تدريب النطق والنغمات',desc:'مراجعة قبل الامتحان،',url:'https://youtube.com',groupId:'g1'},{id:'v3',title:'مراجعة المفردات',desc:'للمبتدئين،',url:'https://youtube.com',groupId:null}];
   return {videos,students,groups:[g1,g2,g3],sessions,attendance,exams,grades,payments,expenses,materials,announcements,
-    settings:{teacher:'مس نور',phone:'01159783271',adminPass:'1234'}};
+    settings:{teacher:'مس نور',phone:'',adminPass:'1234'}};
 }
 /* ================= HELPERS ================= */
 const $=id=>document.getElementById(id);
@@ -486,9 +486,11 @@ function adminLogin(){if($('admPass').value!==DB.settings.adminPass)return toast
 function logout(){currentStudent=null;adminOn=false;showView('view-landing')}
 /* ================= LANDING ================= */
 function renderLanding(){
-  $('footerPhone').textContent=DB.settings.phone;
+  const _ph=String(DB.settings.phone||'').replace(/\D/g,'');
+  $('footerPhone').textContent=_ph?DB.settings.phone:'';
+  $('footerPhone').style.display=_ph?'':'none';
   const msg='السلام عليكم يا مس نور، عايز أستفسر عن الحجز في المجموعات';
-  $('heroWa').href=waLink(DB.settings.phone,msg);$('footerWa').href=waLink(DB.settings.phone,msg);
+  ['heroWa','footerWa'].forEach(id=>{const a=$(id);if(!a)return;if(_ph){a.href=waLink(_ph,msg);a.style.display=''}else{a.removeAttribute('href');a.style.display='none'}});
   $('landingGroups').querySelector('tbody').innerHTML=DB.groups.map(g=>`<tr><td data-l="المجموعة"><b>${esc(g.name)}</b></td><td data-l="المادة">${esc(g.subject)}</td><td data-l="الصف">${esc(g.grade)}</td><td data-l="الأيام">${esc(g.days.join(' + '))}</td><td data-l="الموعد">${esc(g.time)}</td><td data-l="سعر الشهر">${money(g.price)}</td></tr>`).join('');
 }
 /* ================= STUDENT PORTAL ================= */
@@ -568,7 +570,7 @@ function stuTab(tab){
     const vids=(DB.videos||[]).filter(v=>!v.groupId||v.groupId===s.groupId);
     const open=!!s.pkg;
     $('stu-videos').innerHTML=`<div class="pagehead"><h2>🎬 فيديوهات الشرح</h2></div>
-      ${open?'<p class="pill ok" id="pkgOn" style="display:inline-block;margin-bottom:14px">✅ باقتك مفعّلة، كل الفيديوهات متاحة</p>':`<div class="card" id="pkgOff" style="margin-bottom:14px;border-color:var(--gold)"><h3>🔒 الفيديوهات للمشتركين في الباقة</h3><p class="muted" style="margin:6px 0 12px">اشترك في الباقة وكلّم مس نور علشان تفعّلها ليك وتفتح كل الفيديوهات.</p><a class="btn sm wa" href="${waLink(DB.settings.phone,'عايز أشترك في باقة الفيديوهات - '+s.name+' كود '+s.code)}" target="_blank" rel="noopener">💬 اطلب تفعيل الباقة</a></div>`}
+      ${open?'<p class="pill ok" id="pkgOn" style="display:inline-block;margin-bottom:14px">✅ باقتك مفعّلة، كل الفيديوهات متاحة</p>':`<div class="card" id="pkgOff" style="margin-bottom:14px;border-color:var(--gold)"><h3>🔒 الفيديوهات للمشتركين في الباقة</h3><p class="muted" style="margin:6px 0 12px">اشترك في الباقة وكلّم مس نور علشان تفعّلها ليك وتفتح كل الفيديوهات.</p>${(()=>{const u=waLink(DB.settings.phone,'عايز أشترك في باقة الفيديوهات - '+s.name+' كود '+s.code);return String(DB.settings.phone||'').replace(/\D/g,'')?`<a class="btn sm wa" href="${u}" target="_blank" rel="noopener">💬 اطلب تفعيل الباقة</a>`:''})()}</div>`}
       <div class="grid">${vids.map(v=>open&&v.url?`<div class="fcard vid-open"><div class="ic">🎬</div><h3>${esc(v.title)}</h3><p>${esc(v.desc||'')}</p><button class="btn sm" style="margin-top:10px" onclick="playVideo('${v.id}')">▶ شغّل الفيديو</button></div>`:`<div class="fcard vid-locked" style="opacity:.75"><div class="ic">🔒</div><h3>${esc(v.title)}</h3><p>${esc(v.desc||'')}</p><span class="pill gold" style="margin-top:10px;display:inline-block">مقفول، يتفتح بالباقة</span></div>`).join('')||'<p class="muted">مفيش فيديوهات لسه</p>'}</div>`;
   }
   if(tab==='card'){
@@ -962,7 +964,7 @@ function saveSettings(){DB.settings.teacher=$('setTeacher').value.trim()||DB.set
   DB.settings.phone=$('setPhone').value.trim()||DB.settings.phone;
   DB.settings.adminPass=$('setPass').value.trim()||DB.settings.adminPass;
   save();renderLanding();toast('اتحفظ ✅')}
-function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='نسخة-احتياطية-منصة-أبو-الخير.json';a.click()}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='نسخة-احتياطية-منصة-'+String((DB.settings&&DB.settings.teacher)||'المنصة').replace(/\s+/g,'-')+'.json';a.click()}
 function resetAll(){if(!confirm('هيمسح كل التعديلات ويرجع البيانات التجريبية، متأكد؟'))return;DB=seed();save();fillStudentSelect();renderLanding();admTab('dash');toast('اتعاد التعيين ♻️')}
 /* ================= INIT ================= */
 load();fixPhone();fillStudentSelect();renderLanding();
