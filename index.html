@@ -396,7 +396,7 @@ const fmtDate=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString('ar-EG',
 const money=n=>(Number(n)||0).toLocaleString('ar-EG')+' ج';
 function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
 function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB){DB=seed();save()}if(!DB.videos)DB.videos=[]}
-function fixPhone(){if(!DB.settings)DB.settings={};if(!DB.phoneScrub){DB.settings.phone='';DB.phoneScrub=1;save()}}
+function fixPhone(){if(!DB.settings)DB.settings={};const p=String(DB.settings.phone||'').replace(/\D/g,'');if(!p||p==='01119436671'||p==='01114703549'){DB.settings.phone='01159783271';save()}}
 function seed(){
   const g1={id:'g1',name:'مجموعة السبت والتلات',subject:'لغة صينية',grade:'المستوى المتقدم',days:['السبت','الثلاثاء'],time:'5:00 مساءً',price:200};
   const g2={id:'g2',name:'مجموعة الأحد والأربع',subject:'لغة صينية',grade:'المستوى المتوسط',days:['الأحد','الأربعاء'],time:'7:00 مساءً',price:250};
@@ -454,7 +454,7 @@ function seed(){
   ];
   const videos=[{id:'v1',title:'شرح الوحدة الأولى: التحية والتعارف',desc:'فيديو شرح كامل،',url:'https://youtube.com',groupId:'g1'},{id:'v2',title:'تدريب النطق والنغمات',desc:'مراجعة قبل الامتحان،',url:'https://youtube.com',groupId:'g1'},{id:'v3',title:'مراجعة المفردات',desc:'للمبتدئين،',url:'https://youtube.com',groupId:null}];
   return {videos,students,groups:[g1,g2,g3],sessions,attendance,exams,grades,payments,expenses,materials,announcements,
-    settings:{teacher:'مس نور',phone:'',adminPass:'1234'}};
+    settings:{teacher:'مس نور',phone:'01159783271',adminPass:'1234'}};
 }
 /* ================= HELPERS ================= */
 const $=id=>document.getElementById(id);
