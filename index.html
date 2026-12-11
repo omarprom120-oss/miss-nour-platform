@@ -196,7 +196,7 @@ tr:last-child td{border-bottom:none}
       <a href="#features">المميزات</a>
       <a href="#about">عن <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></a>
       <a href="#groups">المجموعات</a>
-      <a href="#contact">تواصل</a>
+      <a href="#contact" id="navContact">تواصل</a>
       <button class="btn sm" onclick="showView('view-student-login')">دخول الطالب</button>
       <button class="btn sm dark" onclick="showView('view-admin-login')">دخول المدرس</button>
     </div>
@@ -489,6 +489,9 @@ function renderLanding(){
   const _ph=String(DB.settings.phone||'').replace(/\D/g,'');
   $('footerPhone').textContent=_ph?DB.settings.phone:'';
   $('footerPhone').style.display=_ph?'':'none';
+  const _sec=$('contact'), _nav=$('navContact');
+  if(_sec)_sec.style.display=_ph?'':'none';
+  if(_nav)_nav.style.display=_ph?'':'none';
   const msg='السلام عليكم يا مس نور، عايز أستفسر عن الحجز في المجموعات';
   ['heroWa','footerWa'].forEach(id=>{const a=$(id);if(!a)return;if(_ph){a.href=waLink(_ph,msg);a.style.display=''}else{a.removeAttribute('href');a.style.display='none'}});
   $('landingGroups').querySelector('tbody').innerHTML=DB.groups.map(g=>`<tr><td data-l="المجموعة"><b>${esc(g.name)}</b></td><td data-l="المادة">${esc(g.subject)}</td><td data-l="الصف">${esc(g.grade)}</td><td data-l="الأيام">${esc(g.days.join(' + '))}</td><td data-l="الموعد">${esc(g.time)}</td><td data-l="سعر الشهر">${money(g.price)}</td></tr>`).join('');
