@@ -185,14 +185,7 @@ tr:last-child td{border-bottom:none}
       <button class="btn" onclick="showView('view-student-login')">🎓 بوابة الطالب</button>
       <button class="btn ghost" onclick="showView('view-admin-login')">👨‍🏫 بوابة المدرس</button>
       <a class="btn wa" id="heroWa" target="_blank" rel="noopener">💬 واتساب <span class="nm"><span class="nm-part">مس</span><span class="nm-part">نور</span></span></a>
-    </div>
-    <div class="stats" id="statsLive" style="display:none">
-      <div class="stat"><b id="stStudents">0</b><span>طالب مسجل</span></div>
-      <div class="stat"><b id="stGroups">0</b><span>مجموعة</span></div>
-      <div class="stat"><b id="stSessions">0</b><span>حصة</span></div>
-      <div class="stat"><b>3</b><span>مستويات: مبتدئ ومتوسط ومتقدم</span></div>
-    </div>
-    <div class="stats" id="statsStatic">
+    </div>    <div class="stats" id="statsStatic">
       <div class="stat"><b>3</b><span>مستويات: مبتدئ ومتوسط ومتقدم</span></div>
       <div class="stat"><b>🎬</b><span>فيديوهات شرح لكل مجموعة</span></div>
       <div class="stat"><b>📷</b><span>حضور بالباركود</span></div>
@@ -468,13 +461,7 @@ function adminLogin(){if($('admPass').value!==DB.settings.adminPass)return toast
 function logout(){currentStudent=null;adminOn=false;showView('view-landing')}
 /* ================= LANDING ================= */
 function renderLanding(){
-  $('stStudents').textContent=DB.students.length;
-  $('stGroups').textContent=DB.groups.length;
-  $('stSessions').textContent=DB.sessions.length;
   $('footerPhone').textContent=DB.settings.phone;
-  const live=DB.students.length>0||DB.groups.length>0;
-  const sl=$('statsLive'),ss=$('statsStatic');
-  if(sl&&ss){sl.style.display=live?'':'none';ss.style.display=live?'none':'';}
   const msg='السلام عليكم يا مس نور، عايز أستفسر عن الحجز في المجموعات';
   $('heroWa').href=waLink(DB.settings.phone,msg);$('footerWa').href=waLink(DB.settings.phone,msg);
   $('landingGroups').querySelector('tbody').innerHTML=DB.groups.map(g=>`<tr><td data-l="المجموعة"><b>${esc(g.name)}</b></td><td data-l="المادة">${esc(g.subject)}</td><td data-l="الصف">${esc(g.grade)}</td><td data-l="الأيام">${esc(g.days.join(' + '))}</td><td data-l="الموعد">${esc(g.time)}</td><td data-l="سعر الشهر">${money(g.price)}</td></tr>`).join('');
